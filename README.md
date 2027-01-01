@@ -2,6 +2,26 @@
 
 Skill y suite de automatización **100% gratuita y agnóstica al motor** para producir assets de videojuegos de principio a fin (2D → 3D → Rigging → Animaciones → VFX procedurales → UI → Audio → Ingesta en motor), con adaptadores por motor en [`targets/`](./targets/) (actualmente implementado: **Roblox**).
 
+## Instalación rápida
+
+- **Global (disponible en todos tus proyectos):**
+  ```bash
+  pnpx skills add JarethJaziel/zero-forge -g
+  # Equivalente con npx:
+  npx skills add JarethJaziel/zero-forge -g
+  ```
+- **Local (solo en el proyecto actual):**
+  ```bash
+  pnpx skills add JarethJaziel/zero-forge
+  # Equivalente con npx:
+  npx skills add JarethJaziel/zero-forge
+  ```
+
+> **Nota (repositorio privado):** Mientras `JarethJaziel/zero-forge` sea privado, necesitas tener Git autenticado en tu máquina (SSH configurado o `gh auth login`), o instalar directamente mediante la URL SSH:
+> ```bash
+> pnpx skills add git@github.com:JarethJaziel/zero-forge.git -g
+> ```
+
 ## Qué incluye
 - **[`SKILL.md`](./SKILL.md)** — Runbook de 5 fases con 4 compuertas de validación (*Validation Gates*).
 - **[`stack.md`](./stack.md)** — Stack gratuito desacoplado (NanoBanana 3, Hunyuan3D / TRELLIS, UniRig, Mixamo fallback, Blender headless, CC0 SFX, Google Flow Music).
