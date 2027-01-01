@@ -1,0 +1,305 @@
+{
+  "schema_version": "1.0.0",
+  "project": "nombre_del_juego",
+  "version": "0.1.0",
+  "target_engine": "roblox",
+  "units": {
+    "scale_unit": "studs",
+    "unit_to_meters": 0.28,
+    "forward_axis": "-Z",
+    "up_axis": "Y",
+    "rig_standard": "roblox_r15"
+  },
+  "art_direction": {
+    "style": "stylized fantasy action RPG, chunky readable silhouettes",
+    "palette": "warm gold, deep cobalt blue, ivory stone, crisp obsidian outlines",
+    "rendering": "hand-painted PBR, clean matte roughness, vibrant emissive accents",
+    "notes": "Consistent proportions suited for third-person action camera."
+  },
+  "budgets": {
+    "max_tris_character": 10000,
+    "max_tris_prop": 6000,
+    "max_tris_vfx": 1500
+  },
+  "assets": {
+    "entities": [
+      {
+        "id": "hero_knight",
+        "name": "Hero Knight",
+        "role": "playable_character",
+        "rig_type": "humanoid_mocap",
+        "generator": "hunyuan3d",
+        "rig_source": "mixamo",
+        "target_height": 5.5,
+        "max_tris": 10000,
+        "ref_2d_path": "assets/2d_refs/hero_knight.png",
+        "raw_3d_path": "assets/3d_raw/hero_knight.glb",
+        "rigged_3d_path": "assets/3d_rigged/hero_knight.fbx",
+        "local_path": "assets/3d_ready/hero_knight.fbx",
+        "format": "fbx",
+        "status": "planned",
+        "engine_id": "",
+        "metrics": {}
+      },
+      {
+        "id": "slime_boss",
+        "name": "Solar Slime Boss",
+        "role": "enemy_boss",
+        "rig_type": "creature_autorig",
+        "generator": "hunyuan3d",
+        "rig_source": "unirig",
+        "target_height": 8.0,
+        "max_tris": 10000,
+        "ref_2d_path": "assets/2d_refs/slime_boss.png",
+        "raw_3d_path": "assets/3d_raw/slime_boss.glb",
+        "rigged_3d_path": "assets/3d_rigged/slime_boss.fbx",
+        "local_path": "assets/3d_ready/slime_boss.fbx",
+        "format": "fbx",
+        "status": "planned",
+        "engine_id": "",
+        "metrics": {}
+      },
+      {
+        "id": "healing_shrine",
+        "name": "Healing Shrine",
+        "role": "interactive_prop",
+        "rig_type": "static",
+        "generator": "trellis",
+        "rig_source": "none",
+        "target_height": 7.0,
+        "max_tris": 6000,
+        "ref_2d_path": "assets/2d_refs/healing_shrine.png",
+        "raw_3d_path": "assets/3d_raw/healing_shrine.glb",
+        "rigged_3d_path": "",
+        "local_path": "assets/3d_ready/healing_shrine.glb",
+        "format": "glb",
+        "status": "planned",
+        "engine_id": "",
+        "metrics": {}
+      }
+    ],
+    "vfx_meshes": [
+      {
+        "id": "vfx_solar_slash_arc",
+        "name": "Solar Slash Arc",
+        "primitive": "slash_arc",
+        "params": {
+          "inner_radius": 2.2,
+          "outer_radius": 5.8,
+          "arc_angle_deg": 150.0,
+          "thickness": 0.45,
+          "tilt_deg": 12.0,
+          "segments": 24,
+          "rings": 4
+        },
+        "local_path": "assets/vfx_meshes/vfx_solar_slash_arc.glb",
+        "format": "glb",
+        "status": "planned",
+        "engine_id": "",
+        "metrics": {}
+      },
+      {
+        "id": "vfx_solar_aura_cylinder",
+        "name": "Solar Charge Aura",
+        "primitive": "aura_cylinder",
+        "params": {
+          "radius_bottom": 1.8,
+          "radius_top": 2.6,
+          "height": 5.2,
+          "flare": 0.4,
+          "twist_deg": 45.0,
+          "segments": 24,
+          "rings": 6
+        },
+        "local_path": "assets/vfx_meshes/vfx_solar_aura_cylinder.glb",
+        "format": "glb",
+        "status": "planned",
+        "engine_id": "",
+        "metrics": {}
+      },
+      {
+        "id": "vfx_solar_shockwave",
+        "name": "Solar Shockwave Ring",
+        "primitive": "shockwave_ring",
+        "params": {
+          "inner_radius": 1.0,
+          "outer_radius": 6.5,
+          "height_cup": 0.5,
+          "segments": 32,
+          "rings": 3
+        },
+        "local_path": "assets/vfx_meshes/vfx_solar_shockwave.glb",
+        "format": "glb",
+        "status": "planned",
+        "engine_id": "",
+        "metrics": {}
+      },
+      {
+        "id": "vfx_solar_impact_dome",
+        "name": "Solar Impact Dome",
+        "primitive": "impact_dome",
+        "params": {
+          "radius": 4.2,
+          "height_ratio": 0.85,
+          "segments": 24,
+          "rings": 10
+        },
+        "local_path": "assets/vfx_meshes/vfx_solar_impact_dome.glb",
+        "format": "glb",
+        "status": "planned",
+        "engine_id": "",
+        "metrics": {}
+      }
+    ],
+    "animations": [
+      {
+        "id": "locomotion_idle",
+        "name": "Humanoid Idle",
+        "mocap_id": "locomotion_idle",
+        "rig_standard": "roblox_r15",
+        "mode": "shared_library",
+        "entity_id": "hero_knight",
+        "looped": true,
+        "priority": "Idle",
+        "local_path": "assets/animations/locomotion_idle.fbx",
+        "format": "fbx",
+        "status": "planned",
+        "engine_id": "",
+        "metrics": {}
+      },
+      {
+        "id": "locomotion_run",
+        "name": "Humanoid Run",
+        "mocap_id": "locomotion_jog",
+        "rig_standard": "roblox_r15",
+        "mode": "shared_library",
+        "entity_id": "hero_knight",
+        "looped": true,
+        "priority": "Movement",
+        "local_path": "assets/animations/locomotion_run.fbx",
+        "format": "fbx",
+        "status": "planned",
+        "engine_id": "",
+        "metrics": {}
+      },
+      {
+        "id": "combat_sword_slash",
+        "name": "Solar Sword Slash",
+        "mocap_id": "combat_sword_slash",
+        "rig_standard": "roblox_r15",
+        "mode": "shared_library",
+        "entity_id": "hero_knight",
+        "looped": false,
+        "priority": "Action",
+        "local_path": "assets/animations/combat_sword_slash.fbx",
+        "format": "fbx",
+        "status": "planned",
+        "engine_id": "",
+        "metrics": {}
+      }
+    ],
+    "ui": [
+      {
+        "id": "ui_icon_solar_slash",
+        "name": "Solar Slash Ability Icon",
+        "kind": "icon",
+        "resolution": "512x512",
+        "local_path": "assets/ui/ui_icon_solar_slash.png",
+        "format": "png",
+        "status": "planned",
+        "engine_id": ""
+      },
+      {
+        "id": "ui_flipbook_solar_burst",
+        "name": "Solar Burst Flipbook 4x4",
+        "kind": "flipbook_4x4",
+        "resolution": "1024x1024",
+        "flipbook_grid": "4x4",
+        "local_path": "assets/flipbooks/ui_flipbook_solar_burst.png",
+        "format": "png",
+        "status": "planned",
+        "engine_id": ""
+      },
+      {
+        "id": "ui_hud_frame",
+        "name": "HUD Ability Slot Frame",
+        "kind": "hud",
+        "resolution": "512x512",
+        "local_path": "assets/ui/ui_hud_frame.png",
+        "format": "png",
+        "status": "planned",
+        "engine_id": ""
+      }
+    ],
+    "audio": [
+      {
+        "id": "sfx_solar_cast",
+        "name": "Solar Slash Cast Whoosh",
+        "category": "sfx",
+        "source_url": "",
+        "license": "CC0-1.0",
+        "looped": false,
+        "local_path": "assets/audio/sfx/sfx_solar_cast.ogg",
+        "format": "ogg",
+        "status": "planned",
+        "engine_id": ""
+      },
+      {
+        "id": "sfx_solar_impact",
+        "name": "Solar Slash Impact Hit",
+        "category": "sfx",
+        "source_url": "",
+        "license": "CC0-1.0",
+        "looped": false,
+        "local_path": "assets/audio/sfx/sfx_solar_impact.ogg",
+        "format": "ogg",
+        "status": "planned",
+        "engine_id": ""
+      },
+      {
+        "id": "sfx_ui_click",
+        "name": "UI Button Click",
+        "category": "sfx",
+        "source_url": "",
+        "license": "CC0-1.0",
+        "looped": false,
+        "local_path": "assets/audio/sfx/sfx_ui_click.ogg",
+        "format": "ogg",
+        "status": "planned",
+        "engine_id": ""
+      },
+      {
+        "id": "music_combat_theme",
+        "name": "Combat Theme Loop",
+        "category": "music",
+        "source_url": "",
+        "license": "Google-Flow-Generated",
+        "looped": true,
+        "local_path": "assets/audio/music/music_combat_theme.ogg",
+        "format": "ogg",
+        "status": "planned",
+        "engine_id": ""
+      }
+    ]
+  },
+  "abilities": [
+    {
+      "id": "ability_solar_slash",
+      "name": "Solar Slash",
+      "owner_entity_id": "hero_knight",
+      "icon_ui_id": "ui_icon_solar_slash",
+      "animation_id": "combat_sword_slash",
+      "anticipation_vfx_id": "vfx_solar_aura_cylinder",
+      "active_vfx_ids": [
+        "vfx_solar_slash_arc",
+        "ui_flipbook_solar_burst"
+      ],
+      "impact_vfx_ids": [
+        "vfx_solar_shockwave",
+        "vfx_solar_impact_dome"
+      ],
+      "sfx_cast_id": "sfx_solar_cast",
+      "sfx_impact_id": "sfx_solar_impact"
+    }
+  ]
+}

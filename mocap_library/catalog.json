@@ -1,0 +1,462 @@
+{
+  "schema_version": "1.0.0",
+  "resolution_order": [
+    "cli:--mocap-dir",
+    "env:ZERO_FORGE_MOCAP_LIBRARY",
+    "env:ROBLOX_MOCAP_LIBRARY",
+    "skill:mocap_library/mixamo",
+    "skill:mocap_library/cc0"
+  ],
+  "humanoid_cc0_pack": {
+    "file": "cc0/quaternius_humanoid_cc0.glb",
+    "source_skeleton": "rigify_def",
+    "rest_pose_clip": "A_TPose",
+    "license": "CC0-1.0",
+    "author": "Quaternius"
+  },
+  "humanoid_animations": {
+    "locomotion_idle": {
+      "cc0_clip": "Idle_Loop",
+      "mixamo_override_file": "locomotion_idle.fbx",
+      "mixamo_search_hint": "Idle",
+      "category": "locomotion",
+      "looped": true,
+      "priority": "Idle",
+      "root_motion": false
+    },
+    "locomotion_walk": {
+      "cc0_clip": "Walk_Loop",
+      "mixamo_override_file": "locomotion_walk.fbx",
+      "mixamo_search_hint": "Walking",
+      "category": "locomotion",
+      "looped": true,
+      "priority": "Movement",
+      "root_motion": false
+    },
+    "locomotion_walk_formal": {
+      "cc0_clip": "Walk_Formal_Loop",
+      "mixamo_override_file": "locomotion_walk_formal.fbx",
+      "mixamo_search_hint": "Swagger Walk",
+      "category": "locomotion",
+      "looped": true,
+      "priority": "Movement",
+      "root_motion": false
+    },
+    "locomotion_jog": {
+      "cc0_clip": "Jog_Fwd_Loop",
+      "mixamo_override_file": "locomotion_jog.fbx",
+      "mixamo_search_hint": "Running",
+      "category": "locomotion",
+      "looped": true,
+      "priority": "Movement",
+      "root_motion": false
+    },
+    "locomotion_sprint": {
+      "cc0_clip": "Sprint_Loop",
+      "mixamo_override_file": "locomotion_sprint.fbx",
+      "mixamo_search_hint": "Fast Run",
+      "category": "locomotion",
+      "looped": true,
+      "priority": "Movement",
+      "root_motion": false
+    },
+    "locomotion_crouch_idle": {
+      "cc0_clip": "Crouch_Idle_Loop",
+      "mixamo_override_file": "locomotion_crouch_idle.fbx",
+      "mixamo_search_hint": "Crouching Idle",
+      "category": "locomotion",
+      "looped": true,
+      "priority": "Idle",
+      "root_motion": false
+    },
+    "locomotion_crouch_walk": {
+      "cc0_clip": "Crouch_Fwd_Loop",
+      "mixamo_override_file": "locomotion_crouch_walk.fbx",
+      "mixamo_search_hint": "Crouched Walking",
+      "category": "locomotion",
+      "looped": true,
+      "priority": "Movement",
+      "root_motion": false
+    },
+    "locomotion_jump_start": {
+      "cc0_clip": "Jump_Start",
+      "mixamo_override_file": "locomotion_jump_start.fbx",
+      "mixamo_search_hint": "Jump",
+      "category": "locomotion",
+      "looped": false,
+      "priority": "Movement",
+      "root_motion": false
+    },
+    "locomotion_jump_loop": {
+      "cc0_clip": "Jump_Loop",
+      "mixamo_override_file": "locomotion_jump_loop.fbx",
+      "mixamo_search_hint": "Falling Idle",
+      "category": "locomotion",
+      "looped": true,
+      "priority": "Movement",
+      "root_motion": false
+    },
+    "locomotion_jump_land": {
+      "cc0_clip": "Jump_Land",
+      "mixamo_override_file": "locomotion_jump_land.fbx",
+      "mixamo_search_hint": "Landing",
+      "category": "locomotion",
+      "looped": false,
+      "priority": "Movement",
+      "root_motion": false
+    },
+    "locomotion_roll": {
+      "cc0_clip": "Roll",
+      "mixamo_override_file": "locomotion_roll.fbx",
+      "mixamo_search_hint": "Stand To Roll",
+      "category": "locomotion",
+      "looped": false,
+      "priority": "Action",
+      "root_motion": false
+    },
+    "locomotion_roll_rm": {
+      "cc0_clip": "Roll_RM",
+      "mixamo_override_file": "locomotion_roll_rm.fbx",
+      "mixamo_search_hint": "Stand To Roll",
+      "category": "locomotion",
+      "looped": false,
+      "priority": "Action",
+      "root_motion": true
+    },
+    "locomotion_swim_idle": {
+      "cc0_clip": "Swim_Idle_Loop",
+      "mixamo_override_file": "locomotion_swim_idle.fbx",
+      "mixamo_search_hint": "Treading Water",
+      "category": "locomotion",
+      "looped": true,
+      "priority": "Idle",
+      "root_motion": false
+    },
+    "locomotion_swim_fwd": {
+      "cc0_clip": "Swim_Fwd_Loop",
+      "mixamo_override_file": "locomotion_swim_fwd.fbx",
+      "mixamo_search_hint": "Swimming",
+      "category": "locomotion",
+      "looped": true,
+      "priority": "Movement",
+      "root_motion": false
+    },
+    "locomotion_push": {
+      "cc0_clip": "Push_Loop",
+      "mixamo_override_file": "locomotion_push.fbx",
+      "mixamo_search_hint": "Pushing",
+      "category": "locomotion",
+      "looped": true,
+      "priority": "Action",
+      "root_motion": false
+    },
+    "combat_sword_idle": {
+      "cc0_clip": "Sword_Idle",
+      "mixamo_override_file": "combat_sword_idle.fbx",
+      "mixamo_search_hint": "Sword And Shield Idle",
+      "category": "combat",
+      "looped": true,
+      "priority": "Idle",
+      "root_motion": false
+    },
+    "combat_sword_slash": {
+      "cc0_clip": "Sword_Attack",
+      "mixamo_override_file": "combat_sword_slash.fbx",
+      "mixamo_search_hint": "Sword And Shield Slash",
+      "category": "combat",
+      "looped": false,
+      "priority": "Action",
+      "root_motion": false
+    },
+    "combat_sword_slash_rm": {
+      "cc0_clip": "Sword_Attack_RM",
+      "mixamo_override_file": "combat_sword_slash_rm.fbx",
+      "mixamo_search_hint": "Sword And Shield Attack",
+      "category": "combat",
+      "looped": false,
+      "priority": "Action",
+      "root_motion": true
+    },
+    "combat_punch_enter": {
+      "cc0_clip": "Punch_Enter",
+      "mixamo_override_file": "combat_punch_enter.fbx",
+      "mixamo_search_hint": "Boxing Idle",
+      "category": "combat",
+      "looped": false,
+      "priority": "Action",
+      "root_motion": false
+    },
+    "combat_punch_jab": {
+      "cc0_clip": "Punch_Jab",
+      "mixamo_override_file": "combat_punch_jab.fbx",
+      "mixamo_search_hint": "Jab Cross",
+      "category": "combat",
+      "looped": false,
+      "priority": "Action",
+      "root_motion": false
+    },
+    "combat_punch_cross": {
+      "cc0_clip": "Punch_Cross",
+      "mixamo_override_file": "combat_punch_cross.fbx",
+      "mixamo_search_hint": "Cross Punch",
+      "category": "combat",
+      "looped": false,
+      "priority": "Action",
+      "root_motion": false
+    },
+    "combat_spell_enter": {
+      "cc0_clip": "Spell_Simple_Enter",
+      "mixamo_override_file": "combat_spell_enter.fbx",
+      "mixamo_search_hint": "Magic Spell Casting",
+      "category": "combat",
+      "looped": false,
+      "priority": "Action",
+      "root_motion": false
+    },
+    "combat_spell_idle": {
+      "cc0_clip": "Spell_Simple_Idle_Loop",
+      "mixamo_override_file": "combat_spell_idle.fbx",
+      "mixamo_search_hint": "Standing Idle 02 Looking",
+      "category": "combat",
+      "looped": true,
+      "priority": "Idle",
+      "root_motion": false
+    },
+    "combat_spell_cast": {
+      "cc0_clip": "Spell_Simple_Shoot",
+      "mixamo_override_file": "combat_spell_cast.fbx",
+      "mixamo_search_hint": "Standing 2H Cast Spell 01",
+      "category": "combat",
+      "looped": false,
+      "priority": "Action",
+      "root_motion": false
+    },
+    "combat_spell_exit": {
+      "cc0_clip": "Spell_Simple_Exit",
+      "mixamo_override_file": "combat_spell_exit.fbx",
+      "mixamo_search_hint": "Standing Idle",
+      "category": "combat",
+      "looped": false,
+      "priority": "Action",
+      "root_motion": false
+    },
+    "combat_pistol_idle": {
+      "cc0_clip": "Pistol_Idle_Loop",
+      "mixamo_override_file": "combat_pistol_idle.fbx",
+      "mixamo_search_hint": "Pistol Idle",
+      "category": "combat",
+      "looped": true,
+      "priority": "Idle",
+      "root_motion": false
+    },
+    "combat_pistol_aim_neutral": {
+      "cc0_clip": "Pistol_Aim_Neutral",
+      "mixamo_override_file": "combat_pistol_aim_neutral.fbx",
+      "mixamo_search_hint": "Shooting",
+      "category": "combat",
+      "looped": true,
+      "priority": "Action",
+      "root_motion": false
+    },
+    "combat_pistol_aim_up": {
+      "cc0_clip": "Pistol_Aim_Up",
+      "mixamo_override_file": "combat_pistol_aim_up.fbx",
+      "mixamo_search_hint": "Pistol Aim",
+      "category": "combat",
+      "looped": true,
+      "priority": "Action",
+      "root_motion": false
+    },
+    "combat_pistol_aim_down": {
+      "cc0_clip": "Pistol_Aim_Down",
+      "mixamo_override_file": "combat_pistol_aim_down.fbx",
+      "mixamo_search_hint": "Pistol Aim",
+      "category": "combat",
+      "looped": true,
+      "priority": "Action",
+      "root_motion": false
+    },
+    "combat_pistol_shoot": {
+      "cc0_clip": "Pistol_Shoot",
+      "mixamo_override_file": "combat_pistol_shoot.fbx",
+      "mixamo_search_hint": "Shooting",
+      "category": "combat",
+      "looped": false,
+      "priority": "Action",
+      "root_motion": false
+    },
+    "combat_pistol_reload": {
+      "cc0_clip": "Pistol_Reload",
+      "mixamo_override_file": "combat_pistol_reload.fbx",
+      "mixamo_search_hint": "Reloading",
+      "category": "combat",
+      "looped": false,
+      "priority": "Action",
+      "root_motion": false
+    },
+    "combat_hit_chest": {
+      "cc0_clip": "Hit_Chest",
+      "mixamo_override_file": "combat_hit_chest.fbx",
+      "mixamo_search_hint": "Hit Reaction",
+      "category": "combat",
+      "looped": false,
+      "priority": "Action",
+      "root_motion": false
+    },
+    "combat_hit_head": {
+      "cc0_clip": "Hit_Head",
+      "mixamo_override_file": "combat_hit_head.fbx",
+      "mixamo_search_hint": "Head Hit",
+      "category": "combat",
+      "looped": false,
+      "priority": "Action",
+      "root_motion": false
+    },
+    "combat_death": {
+      "cc0_clip": "Death01",
+      "mixamo_override_file": "combat_death.fbx",
+      "mixamo_search_hint": "Dying",
+      "category": "combat",
+      "looped": false,
+      "priority": "Action",
+      "root_motion": false
+    },
+    "interact_generic": {
+      "cc0_clip": "Interact",
+      "mixamo_override_file": "interact_generic.fbx",
+      "mixamo_search_hint": "Button Pushing",
+      "category": "interact",
+      "looped": false,
+      "priority": "Action",
+      "root_motion": false
+    },
+    "interact_pickup": {
+      "cc0_clip": "PickUp_Table",
+      "mixamo_override_file": "interact_pickup.fbx",
+      "mixamo_search_hint": "Picking Up",
+      "category": "interact",
+      "looped": false,
+      "priority": "Action",
+      "root_motion": false
+    },
+    "interact_kneel_fix": {
+      "cc0_clip": "Fixing_Kneeling",
+      "mixamo_override_file": "interact_kneel_fix.fbx",
+      "mixamo_search_hint": "Kneeling Inspecting",
+      "category": "interact",
+      "looped": true,
+      "priority": "Action",
+      "root_motion": false
+    },
+    "social_talk_idle": {
+      "cc0_clip": "Idle_Talking_Loop",
+      "mixamo_override_file": "social_talk_idle.fbx",
+      "mixamo_search_hint": "Talking",
+      "category": "social",
+      "looped": true,
+      "priority": "Idle",
+      "root_motion": false
+    },
+    "social_torch_idle": {
+      "cc0_clip": "Idle_Torch_Loop",
+      "mixamo_override_file": "social_torch_idle.fbx",
+      "mixamo_search_hint": "Torch Idle",
+      "category": "social",
+      "looped": true,
+      "priority": "Idle",
+      "root_motion": false
+    },
+    "social_sit_enter": {
+      "cc0_clip": "Sitting_Enter",
+      "mixamo_override_file": "social_sit_enter.fbx",
+      "mixamo_search_hint": "Stand To Sit",
+      "category": "social",
+      "looped": false,
+      "priority": "Action",
+      "root_motion": false
+    },
+    "social_sit_idle": {
+      "cc0_clip": "Sitting_Idle_Loop",
+      "mixamo_override_file": "social_sit_idle.fbx",
+      "mixamo_search_hint": "Sitting Idle",
+      "category": "social",
+      "looped": true,
+      "priority": "Idle",
+      "root_motion": false
+    },
+    "social_sit_talk": {
+      "cc0_clip": "Sitting_Talking_Loop",
+      "mixamo_override_file": "social_sit_talk.fbx",
+      "mixamo_search_hint": "Sitting Talking",
+      "category": "social",
+      "looped": true,
+      "priority": "Action",
+      "root_motion": false
+    },
+    "social_sit_exit": {
+      "cc0_clip": "Sitting_Exit",
+      "mixamo_override_file": "social_sit_exit.fbx",
+      "mixamo_search_hint": "Sit To Stand",
+      "category": "social",
+      "looped": false,
+      "priority": "Action",
+      "root_motion": false
+    },
+    "social_drive": {
+      "cc0_clip": "Driving_Loop",
+      "mixamo_override_file": "social_drive.fbx",
+      "mixamo_search_hint": "Driving",
+      "category": "social",
+      "looped": true,
+      "priority": "Action",
+      "root_motion": false
+    },
+    "social_dance": {
+      "cc0_clip": "Dance_Loop",
+      "mixamo_override_file": "social_dance.fbx",
+      "mixamo_search_hint": "Silly Dancing",
+      "category": "social",
+      "looped": true,
+      "priority": "Action",
+      "root_motion": false
+    }
+  },
+  "creature_cc0_packs": {
+    "bird": {
+      "file": "cc0/creatures/bird_all_motions.glb",
+      "license": "CC0-1.0",
+      "author": "GameShipKit",
+      "clips": ["idle-loop", "walk-loop", "flap-loop", "fly-loop", "peck", "look-loop"]
+    },
+    "dog": {
+      "file": "cc0/creatures/dog_all_motions.glb",
+      "license": "CC0-1.0",
+      "author": "GameShipKit",
+      "clips": ["idle-loop", "walk-loop", "run-loop", "wag-loop", "look-loop", "jump"]
+    },
+    "dragon": {
+      "file": "cc0/creatures/dragon_all_motions.glb",
+      "license": "CC0-1.0",
+      "author": "GameShipKit",
+      "clips": ["idle-loop", "walk-loop", "run-loop", "fly-loop", "glide-loop", "roar", "swipe"]
+    },
+    "fish": {
+      "file": "cc0/creatures/fish_all_motions.glb",
+      "license": "CC0-1.0",
+      "author": "GameShipKit",
+      "clips": ["idle-loop", "swim-loop", "fast-loop", "turn-loop", "bite"]
+    },
+    "snake": {
+      "file": "cc0/creatures/snake_all_motions.glb",
+      "license": "CC0-1.0",
+      "author": "GameShipKit",
+      "clips": ["idle-loop", "slither-loop", "rise", "strike", "look-loop"]
+    },
+    "spider": {
+      "file": "cc0/creatures/spider_all_motions.glb",
+      "license": "CC0-1.0",
+      "author": "GameShipKit",
+      "clips": ["idle-loop", "walk-loop", "run-loop", "attack", "jump"]
+    }
+  }
+}

@@ -1,0 +1,25 @@
+# Personal Mixamo overrides (never redistribute raw Mixamo FBX files)
+mocap_library/mixamo/*
+!mocap_library/mixamo/.gitkeep
+
+# Secrets & environment
+.env
+.env.*
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+
+# Blender / temporary artifacts
+*.blend1
+*.blend2
+*.tmp
+tmp/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

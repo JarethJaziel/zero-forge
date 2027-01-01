@@ -1,0 +1,12 @@
+{
+  "name": "ZeroForgeRobloxProject",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "ZeroForge": {
+        "$path": "src/ReplicatedStorage/ZeroForge"
+      }
+    }
+  }
+}
