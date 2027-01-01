@@ -13,7 +13,7 @@ Antes de ejecutar cualquier fase, lee:
 
 ## Convención de Rutas (Crítica)
 Nunca hardcodees modelos ni rutas absolutas del sistema. Distingue siempre entre dos raíces:
-- **`<SKILL_DIR>`** — carpeta de esta skill reutilizable: `./stack.md`, `./targets/`, `./scripts/`, `./templates/`, `./references/`, `./mocap_library/`.
+- **`<SKILL_DIR>`** — carpeta de esta skill reutilizable: `./stack.md`, `./requirements.txt`, `./targets/`, `./scripts/`, `./templates/`, `./references/`, `./mocap_library/`.
 - **`<PROJECT_DIR>`** — carpeta del juego actual: `./asset_manifest.json` y `./assets/...`.
 
 Si usas esta skill desde una instalación registrada sin los `.glb` pesados en `mocap_library/cc0/`, ejecuta primero:
@@ -23,7 +23,7 @@ python3 <SKILL_DIR>/scripts/fetch_cc0_mocap.py
 
 ## Reglas Globales
 1. **Fuente de verdad:** Todo asset debe existir en `<PROJECT_DIR>/asset_manifest.json` (con `status` y `engine_id` genérico) antes de generarse, y actualizarse en cada cambio. Valídalo siempre con `python3 <SKILL_DIR>/scripts/validate_manifest.py --manifest ./asset_manifest.json`.
-2. **Batching obligatorio:** Agrupa generación 3D, post-proceso en Blender y subidas al motor en scripts por lotes que lean `asset_manifest.json`. Nunca proceses archivos de uno en uno en el chat si pueden automatizarse.
+2. **Batching obligatorio:** Agrupa generación 3D, post-proceso en Blender, audio y subidas al motor en scripts por lotes que lean `asset_manifest.json`. Nunca proceses archivos de uno en uno en el chat si pueden automatizarse.
 3. **Prohibido animar humanoides a ciegas por código:** Las animaciones complejas (caminar, correr, atacar, lanzar hechizos, saludar) se transfieren por *retargeting* desde `<SKILL_DIR>/mocap_library/` (dando prioridad automática a los `.fbx` personales de Mixamo sobre el pack CC0 incluido). El código del motor solo se usa para *procedural secondary motion* (flotar, respirar, tambalear) o IK.
 4. **Prohibido generar meshes de VFX con IA 3D:** Cortes de espada (*slashes*), auras, anillos, conos, domos y cintas espirales se generan proceduralmente en Blender (`bpy`) con [`scripts/generate_vfx_meshes.py`](./scripts/generate_vfx_meshes.py) y UVs limpias `[0, 1]`. La IA 2D solo produce texturas y *flipbooks* 4x4.
 
@@ -31,8 +31,12 @@ python3 <SKILL_DIR>/scripts/fetch_cc0_mocap.py
 
 ## Pre-paso — Inicialización del Proyecto
 Al arrancar un juego nuevo:
-1. Confirma el `target_engine` (por defecto `roblox`; revisa [`./targets/README.md`](./targets/README.md) si se agregará otro motor).
-2. Inicializa `<PROJECT_DIR>` y `asset_manifest.json`:
+1. Verifica que el entorno local (`Python`, [`requirements.txt`](./requirements.txt), `blender`, `ffmpeg` y `mocap_library`) esté listo:
+   ```bash
+   python3 <SKILL_DIR>/scripts/doctor.py
+   ```
+2. Confirma el `target_engine` (por defecto `roblox`; revisa [`./targets/README.md`](./targets/README.md) si se agregará otro motor).
+3. Inicializa `<PROJECT_DIR>` y `asset_manifest.json`:
    ```bash
    python3 <SKILL_DIR>/scripts/init_project.py \
      --project-dir <PROJECT_DIR> \
@@ -98,8 +102,8 @@ En cuanto el usuario apruebe las referencias 2D:
 
 ---
 
-## Fase 4 — Post-Proceso Local (Blender Headless)
-Sin consumir GPU en la nube, ejecuta los scripts locales de Blender (`bpy`, compatibles con 3.6–4.x/4.2+ LTS) leyendo `./asset_manifest.json` y respetando los parámetros de `./targets/<target_engine>.md`:
+## Fase 4 — Post-Proceso Local (Blender Headless + Audio)
+Sin consumir GPU en la nube, ejecuta los scripts locales leyendo `./asset_manifest.json` y respetando los parámetros de `./targets/<target_engine>.md`:
 
 1. **Limpieza general (`clean_meshes.py`):** Centra pivote (base en `Z=0`, centro en `X/Y=0`), escala a `target_height` en las unidades del target, aplica transformaciones y reduce polígonos si superan `max_tris`.
    ```bash
@@ -115,6 +119,11 @@ Sin consumir GPU en la nube, ejecuta los scripts locales de Blender (`bpy`, comp
    ```bash
    blender -b -P <SKILL_DIR>/scripts/retarget_mocap.py -- \
      --manifest ./asset_manifest.json --project-dir . --mode all
+   ```
+4. **Normalización de Audio (`process_audio.py`):** Convierte música y SFX a `.ogg` (`libvorbis`) con volumen normalizado vía `ffmpeg` (`-14 LUFS` música, `-12 LUFS` SFX) y actualiza rutas/estados en `asset_manifest.json`.
+   ```bash
+   python3 <SKILL_DIR>/scripts/process_audio.py \
+     --manifest ./asset_manifest.json --project-dir .
    ```
 
 Valida métricas y presupuestos:

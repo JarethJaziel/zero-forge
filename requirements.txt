@@ -1,0 +1,16 @@
+# zero-forge — Dependencias externas de Python
+#
+# Los scripts locales en scripts/ (incluyendo scripts/targets/) utilizan
+# únicamente la biblioteca estándar de Python >= 3.10.
+# No se requieren paquetes externos de PyPI para ejecutar el pipeline local.
+#
+# Dependencias externas provistas fuera de pip:
+# - Blender >= 3.6 (provee `bpy`, `bmesh` y `mathutils` en su Python embebido).
+# - ffmpeg / ffprobe en PATH (usado por scripts/process_audio.py).
+#
+# Dependencias GPU opcionales (Hunyuan3D / TRELLIS / UniRig / Pillow):
+# - Se instalan únicamente en Google Colab desde templates/colab_batch_3d.ipynb
+#   al ejecutar scripts/colab_batch_3d.py en la nube.
+#
+# Verifica tu entorno en cualquier momento con:
+#   python3 scripts/doctor.py
